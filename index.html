@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelBharat</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    /* Navbar */
+
+    nav {
+      background: #0d6efd;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+
+    nav h1 {
+      font-size: 28px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+
+    nav ul li {
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+
+    .hero {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1400&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 10px;
+    }
+
+    .hero h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      font-size: 18px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Search */
+
+    .search-section {
+      padding: 40px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .search-section input {
+      width: 60%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    /* Destinations */
+
+    .destinations {
+      padding: 50px 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 35px;
+      color: #0d6efd;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+
+    .card {
+      width: 300px;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      color: #0d6efd;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .card-content button {
+      padding: 10px 18px;
+      background: #0d6efd;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* About */
+
+    .about {
+      background: white;
+      padding: 60px 30px;
+      text-align: center;
+    }
+
+    .about h2 {
+      margin-bottom: 20px;
+      color: #0d6efd;
+      font-size: 35px;
+    }
+
+    .about p {
+      max-width: 900px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px) {
+
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero h2 {
+        font-size: 35px;
+      }
+
+      .search-section input {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- Navbar -->
+
+  <nav>
+    <h1>TravelBharat</h1>
+
+    <ul>
+      <li onclick="window.location.href='login.html'">Login</li>
+      <li>Home</li>
+      <li>Destinations</li>
+      <li>States</li>
+      <li>About</li>
+      <li onclick="window.location.href='contact.html'">Contact</li>
+      <li onclick="logout()">Logout</li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <h2>Explore Incredible India</h2>
+
+      <p>
+        Discover Tourist Places, Heritage Sites, Nature, Adventure & Culture Across India
+      </p>
+
+      <button onclick="showMessage()">
+        Explore Now
+      </button>
+    </div>
+
+  </section>
+
+  <section class="search-section">
+
+    <h2 style="margin-bottom:20px;">Search Tourist Places</h2>
+
+    <input type="text" id="searchBox" placeholder="Search by state, city or place..." onkeyup="searchPlaces()">
+
+    <br><br>
+
+    <select id="stateFilter" onchange="filterStates()">
+      <option value="all">All States</option>
+      <option value="uttarpradesh">Uttar Pradesh</option>
+      <option value="rajasthan">Rajasthan</option>
+      <option value="kerala">Kerala</option>
+      <option value="goa">Goa</option>
+      <option value="delhi">Delhi</option>
+      <option value="himachal">Himachal Pradesh</option>
+      <option value="gujarat">Gujarat</option>
+      <option value="maharashtra">Maharashtra</option>
+      <option value="tamilnadu">Tamil Nadu</option>
+      <option value="karnataka">Karnataka</option>
+      <option value="westbengal">West Bengal</option>
+      <option value="assam">Assam</option>
+      <option value="sikkim">Sikkim</option>
+      <option value="jammukashmir">Jammu & Kashmir</option>
+      <option value="bihar">Bihar</option>
+    </select>
+
+    <!-- Category Filter -->
+
+    <select id="categoryFilter" onchange="filterCategory()">
+
+      <option value="all">All Categories</option>
+
+      <option value="heritage">Heritage</option>
+
+      <option value="nature">Nature</option>
+
+      <option value="religious">Religious</option>
+
+      <option value="adventure">Adventure</option>
+
+    </select>
+
+  </section>
+
+  <section class="destinations">
+
+    <h2 class="section-title">
+      Popular Destinations
+    </h2>
+
+    <div class="cards" id="cardsContainer">
+
+      <!-- Card 1 -->
+
+      <div class="card uttarpradesh religious">
+
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/Ram_Janmbhoomi_Mandir%2C_Ayodhya_Dham.jpg">
+
+        <div class="card-content">
+
+          <h3>Uttar Pradesh</h3>
+
+          <p>
+            Ram Mandir is a famous Hindu temple located in Ayodhya, Uttar Pradesh.
+          </p>
+
+          <button onclick="window.location.href='rammandir.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card 2 -->
+
+      <div class="card rajasthan heritage">
+
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Jaipur</h3>
+
+          <p>
+            Famous Pink City of Rajasthan known for forts, palaces and heritage.
+          </p>
+
+          <button onclick="window.location.href='jaipur.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Card 3 -->
+
+      <div class="card kerala nature">
+        <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Kerala Backwaters</h3>
+
+          <p>
+            Experience beautiful nature, houseboats and peaceful backwaters.
+          </p>
+
+          <button onclick="window.location.href='kerala.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Card 4 -->
+
+      <div class="card goa adventure">
+
+        <img src="https://www.goayogashala.com/wp-content/uploads/2025/07/what-is-goa-famous-for-1024x579.jpg">
+
+        <div class="card-content">
+
+          <h3>Goa Beaches</h3>
+
+          <p>
+            Enjoy beaches, nightlife, water sports and Portuguese culture in Goa.
+          </p>
+
+          <button onclick="window.location.href='goa.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 5-->
+
+      <div class="card delhi heritage">
+
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Delhi</h3>
+
+          <p>
+            Visit India Gate.
+          </p>
+
+          <button onclick="window.location.href='delhi.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 6-->
+
+      <div class="card himachal adventure">
+
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Himachal Pradesh</h3>
+
+          <p>
+            Explore Manali, Shimla, snow mountains and scenic valleys.
+          </p>
+
+          <button onclick="window.location.href='himachal.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 7-->
+
+      <div class="card gujarat heritage">
+
+        <img
+          src="https://s7ap1.scene7.com/is/image/incredibleindia/statue-of-unity-kevadia-gujarat-4-attr-hero?qlt=82&ts=1727016442588">
+
+        <div class="card-content">
+
+          <h3>Gujarat</h3>
+
+          <p>
+            Home of Statue of Unity, Gir National Park and heritage sites.
+          </p>
+
+          <button onclick="window.location.href='gujarat.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 8-->
+
+      <div class="card maharashtra heritage">
+
+        <img src="https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Maharashtra</h3>
+
+          <p>
+            Explore Mumbai, Gateway of India, Ajanta and Ellora Caves.
+          </p>
+
+          <button onclick="window.location.href='maharashtra.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 9-->
+
+      <div class="card tamilnadu heritage">
+
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Tamil Nadu</h3>
+
+          <p>
+            Famous for temples, culture and heritage architecture.
+          </p>
+
+          <button onclick="window.location.href='tamilnadu.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+      <!--card 10-->
+
+      <div class="card karnataka heritage">
+
+        <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Karnataka</h3>
+
+          <p>
+            Discover Mysore Palace, Coorg and Hampi monuments.
+          </p>
+
+          <button onclick="window.location.href='karnataka.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 11-->
+
+      <div class="card westbengal nature">
+
+        <img src="https://images.unsplash.com/photo-1558431382-27e303142255?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>West Bengal</h3>
+
+          <p>
+            Visit Darjeeling, Sundarbans and cultural attractions.
+          </p>
+
+          <button onclick="window.location.href='westbengal.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 12-->
+
+      <div class="card assam nature">
+
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1200">
+
+        <div class="card-content">
+
+          <h3>Assam</h3>
+
+          <p>
+            Explore tea gardens and Kaziranga National Park.
+          </p>
+
+          <button onclick="window.location.href='assam.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 13-->
+
+      <div class="card sikkim adventure">
+
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Sikkim</h3>
+
+          <p>
+            Enjoy Gangtok, mountains and beautiful monasteries.
+          </p>
+
+          <button onclick="window.location.href='sikkim.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 14-->
+
+      <div class="card jammukashmir adventure">
+
+        <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h3>Jammu & Kashmir</h3>
+
+          <p>
+            Visit Srinagar, Gulmarg, Dal Lake and snow-covered valleys.
+          </p>
+
+          <button onclick="window.location.href='jammukashmir.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+      <!--card 15-->
+
+      <div class="card bihar heritage">
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCrApPFKj0jBi1pr2aLFLV91zwbUAyhMu1Ug&s">
+
+        <div class="card-content">
+
+          <h3>Bihar</h3>
+
+          <p>
+            Explore Bodh Gaya, Nalanda University, Rajgir and rich historical heritage.
+          </p>
+
+          <button onclick="window.location.href='bihar.html'">
+            View Details
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section class="about">
+
+    <h2>About TravelBharat</h2>
+
+    <p>
+      TravelBharat is a tourism information platform that provides state-wise
+      and city-wise details of tourist destinations across India. The platform
+      helps travelers, students and researchers discover India's rich culture,
+      heritage and beautiful locations through a modern and responsive website.
+    </p>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+    <p>
+      © 2026 TravelBharat | Explore India Digitally
+    </p>
+  </footer>
+
+  <!-- JavaScript -->
+
+  <script>
+
+    function showMessage() {
+      alert("Welcome to TravelBharat!");
+    }
+
+    function searchPlaces() {
+
+      let input = document.getElementById("searchBox").value.toLowerCase();
+
+      let cards = document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+
+        let text = card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+          card.style.display = "block";
+        }
+        else {
+          card.style.display = "none";
+        }
+
+      });
+      function filterStates() {
+
+        let selected =
+          document.getElementById("stateFilter").value;
+
+        let cards =
+          document.querySelectorAll(".card");
+
+        cards.forEach(card => {
+
+          if (selected === "all") {
+
+            card.style.display = "block";
+
+          }
+
+          else if (card.classList.contains(selected)) {
+
+            card.style.display = "block";
+
+          }
+
+          else {
+
+            card.style.display = "none";
+
+          }
+
+        });
+
+      }
+
+    }
+
+    // add ram mandir 
+
+    function ramMandirDetails() {
+      alert(
+        "Ram Mandir, Ayodhya\n\n" +
+        "State: Uttar Pradesh\n" +
+        "Category: Religious\n" +
+        "Best Time: October to March\n" +
+        "Entry Fee: Free\n" +
+        "Nearby Attractions: Hanuman Garhi, Kanak Bhawan, Saryu Ghat"
+      );
+    }
+
+    function jaipurDetails() {
+      alert(
+        "Jaipur, Rajasthan\n\n" +
+        "Category: Heritage\n" +
+        "Best Time: October to March\n" +
+        "Famous For: Hawa Mahal, Amber Fort, City Palace\n" +
+        "Timings: 9:00 AM - 6:00 PM\n" +
+        "Nearby Attractions: Jantar Mantar, Nahargarh Fort"
+      );
+    }
+
+    function keralaDetails() {
+      alert(
+        "Kerala Backwaters\n\n" +
+        "State: Kerala\n" +
+        "Category: Nature\n" +
+        "Best Time: September to March\n" +
+        "Famous For: Houseboats, Backwaters, Green Landscapes\n" +
+        "Entry Fee: Depends on Houseboat Package\n" +
+        "Nearby Attractions: Alleppey Beach, Kumarakom, Vembanad Lake"
+      );
+    }
+
+
+    function goaDetails() {
+      alert(
+        "Goa Beaches\n\n" +
+        "State: Goa\n" +
+        "Category: Nature & Adventure\n" +
+        "Best Time: November to February\n" +
+        "Famous For: Beaches, Nightlife, Water Sports\n" +
+        "Entry Fee: Free (Most Beaches)\n" +
+        "Nearby Attractions: Baga Beach, Calangute Beach, Fort Aguada, Dudhsagar Falls"
+      );
+    }
+
+    function delhiDetails() {
+      alert(
+        "Delhi\n\n" +
+        "State: Delhi (NCT)\n" +
+        "Category: Heritage & Culture\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: India Gate, Red Fort, Qutub Minar, Lotus Temple\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Rashtrapati Bhavan, Akshardham Temple, Humayun's Tomb"
+      );
+    }
+
+    function himachalDetails() {
+      alert(
+        "Himachal Pradesh\n\n" +
+        "Category: Nature & Adventure\n" +
+        "Best Time: March to June & October to February\n" +
+        "Famous Places: Manali, Shimla, Dharamshala, Kasol, Spiti Valley\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Rohtang Pass, Solang Valley, Kufri, Hidimba Temple"
+      );
+    }
+
+    function gujaratDetails() {
+      alert(
+        "Gujarat\n\n" +
+        "Category: Heritage, Nature & Religious\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: Statue of Unity, Somnath Temple, Dwarkadhish Temple, Gir National Park\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Rann of Kutch, Saputara, Ahmedabad, Junagadh"
+      );
+    }
+
+    function maharashtraDetails() {
+      alert(
+        "Maharashtra\n\n" +
+        "Category: Heritage, Nature & Culture\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: Gateway of India, Ajanta Caves, Ellora Caves, Mahabaleshwar\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Marine Drive, Lonavala, Shirdi, Elephanta Caves"
+      );
+    }
+
+    function tamilNaduDetails() {
+      alert(
+        "Tamil Nadu\n\n" +
+        "Category: Heritage, Religious & Culture\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: Meenakshi Temple, Marina Beach, Ooty, Kanyakumari\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Mahabalipuram, Rameswaram, Coimbatore, Yercaud"
+      );
+    }
+
+    function karnatakaDetails() {
+      alert(
+        "Karnataka\n\n" +
+        "Category: Heritage, Nature & Culture\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: Mysore Palace, Hampi, Coorg, Jog Falls\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Bangalore, Chikmagalur, Badami, Gokarna"
+      );
+    }
+
+    function westBengalDetails() {
+      alert(
+        "West Bengal\n\n" +
+        "Category: Heritage, Nature & Culture\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: Darjeeling, Sundarbans, Victoria Memorial, Howrah Bridge\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Kalimpong, Digha Beach, Dakshineswar Temple, Kolkata"
+      );
+    }
+
+    function assamDetails() {
+      alert(
+        "Assam\n\n" +
+        "Category: Nature & Wildlife\n" +
+        "Best Time: November to April\n" +
+        "Famous Places: Kaziranga National Park, Majuli Island, Kamakhya Temple\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Tea Gardens, Manas National Park, Guwahati"
+      );
+    }
+
+    function sikkimDetails() {
+      alert(
+        "Sikkim\n\n" +
+        "Category: Nature & Adventure\n" +
+        "Best Time: March to June and September to November\n" +
+        "Famous Places: Gangtok, Tsomgo Lake, Nathula Pass, Yumthang Valley\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Pelling, Ravangla, Rumtek Monastery, Gurudongmar Lake"
+      );
+    }
+
+    function jkDetails() {
+      alert(
+        "Jammu & Kashmir\n\n" +
+        "Category: Nature & Adventure\n" +
+        "Best Time: March to October\n" +
+        "Famous Places: Srinagar, Gulmarg, Pahalgam, Sonamarg\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Dal Lake, Mughal Gardens, Betaab Valley, Amarnath Cave"
+      );
+    }
+
+    function biharDetails() {
+      alert(
+        "Bihar\n\n" +
+        "Category: Heritage, Religious & Historical\n" +
+        "Best Time: October to March\n" +
+        "Famous Places: Bodh Gaya, Nalanda University, Rajgir, Vaishali\n" +
+        "Entry Fee: Depends on Tourist Place\n" +
+        "Nearby Attractions: Mahabodhi Temple, Vishwa Shanti Stupa, Patna Sahib"
+      );
+    }
+
+    function filterCategory() {
+
+      let selected =
+        document.getElementById("categoryFilter").value;
+
+      let cards =
+        document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+
+        if (selected === "all") {
+
+          card.style.display = "block";
+
+        }
+
+        else if (card.classList.contains(selected)) {
+
+          card.style.display = "block";
+
+        }
+
+        else {
+
+          card.style.display = "none";
+
+        }
+
+      }); 
+
+    
+    }
+      function logout() {
+        alert("Logout Successful");
+        window.location.href = "login.html";
+      }
+    
+  </script>
+
+</body>
+
+</html>
